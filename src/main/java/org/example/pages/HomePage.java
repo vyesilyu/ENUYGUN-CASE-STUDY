@@ -57,10 +57,11 @@ public class HomePage {
 
     public void selectRoundTrip() {
         try {
-            logger.info("Attempting to select Round Trip...");
+            logger.info("Attempting to select Round Trip (Direct JS)...");
             WebElement radio = wait.until(ExpectedConditions.presenceOfElementLocated(roundTripRadio));
             ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center'});", radio);
-            safeClick(radio);
+            // DIRECT JS CLICK - No safeClick wait
+            ((JavascriptExecutor) driver).executeScript("arguments[0].click();", radio);
             logger.info("Round trip selected.");
         } catch (Exception e) {
             logger.error("Could not select Round Trip: {}", e.getMessage());
@@ -81,7 +82,8 @@ public class HomePage {
             By originCity = By.cssSelector("[data-testid='" + originTestId + "']");
             WebElement cityOption = wait.until(ExpectedConditions.visibilityOfElementLocated(originCity));
             ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center'});", cityOption);
-            safeClick(cityOption);
+            // Using JS click for list item to be faster
+            ((JavascriptExecutor) driver).executeScript("arguments[0].click();", cityOption);
             logger.info("Origin city selected: {}", originTestId);
         } catch (Exception e) {
              logger.error("Failed to select origin city: {}", e.getMessage());
@@ -103,7 +105,8 @@ public class HomePage {
             By destinationCity = By.cssSelector("[data-testid='" + destinationTestId + "']");
             WebElement cityOption = wait.until(ExpectedConditions.visibilityOfElementLocated(destinationCity));
             ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center'});", cityOption);
-            safeClick(cityOption);
+            // Using JS click for list item
+            ((JavascriptExecutor) driver).executeScript("arguments[0].click();", cityOption);
             logger.info("Destination city selected: {}", destinationTestId);
             
         } catch (Exception e) {
@@ -127,7 +130,8 @@ public class HomePage {
         By dateElement = By.cssSelector("button[title='" + date + "']");
         try {
              WebElement dayButton = wait.until(ExpectedConditions.visibilityOfElementLocated(dateElement));
-             safeClick(dayButton);
+             // Using JS click for date button
+             ((JavascriptExecutor) driver).executeScript("arguments[0].click();", dayButton);
              logger.info("Departure date selected: {}", date);
         } catch (Exception e) {
              logger.error("Could not find date button in calendar: {}", date);
@@ -151,7 +155,8 @@ public class HomePage {
         By dateElement = By.cssSelector("button[title='" + date + "']");
         try {
             WebElement dayButton = wait.until(ExpectedConditions.visibilityOfElementLocated(dateElement));
-            safeClick(dayButton);
+            // Using JS click for date button
+            ((JavascriptExecutor) driver).executeScript("arguments[0].click();", dayButton);
             logger.info("Return date selected: {}", date);
         } catch (Exception e) {
              logger.error("Return date element not found in calendar: {}", date);
@@ -162,7 +167,8 @@ public class HomePage {
     public void clickFindButton() {
         logger.info("Clicking Find Button...");
         WebElement btn = wait.until(ExpectedConditions.elementToBeClickable(submitButton));
-        safeClick(btn);
+        // Direct JS click for Find Button
+        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", btn);
     }
 
     private void safeClick(WebElement element) {
