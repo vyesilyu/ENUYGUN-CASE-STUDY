@@ -146,8 +146,9 @@ This project includes a `.github/workflows/maven.yml` file.
 ## 📝 Contact
 
 **QA Automation Engineer Candidate**
-vyesilyu
-[Your LinkedIn/Email]
+**Vahap Ömer Yeşilyurt**
+*   📧 yesilyurtvahapomer@gmail.com
+*   🔗 [LinkedIn](https://www.linkedin.com/in/vahap-ömer-yeşilyurt)
 
 ---
 *Happy Testing!* 🚀
