@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Enuygun Test Suite">
+    <listeners>
+        <listener class-name="io.qameta.allure.testng.AllureTestNg"/>
+    </listeners>
+
+    <!-- Case 1: Basic Search -->
+    <test name="Case 1 - Flight Search Tests" preserve-order="true">
+        <classes>
+            <class name="org.example.tests.FlightSearchTest"/>
+        </classes>
+    </test>
+
+    <!-- Case 2: Sort & Filter (THY) -->
+    <test name="Case 2 - Sort &amp; Filter Tests" preserve-order="true">
+        <classes>
+            <class name="org.example.tests.TurkishAirlinesSortTest"/>
+        </classes>
+    </test>
+
+    <!-- Case 3: Critical Path -->
+    <test name="Case 3 - Critical Path Tests" preserve-order="true">
+        <classes>
+            <class name="org.example.tests.CriticalPathTest"/>
+        </classes>
+    </test>
+
+    <!-- Case 4: Data Analysis -->
+    <test name="Case 4 - Data Analysis Tests" preserve-order="true">
+        <classes>
+            <class name="org.example.tests.FlightDataAnalysisTest"/>
+        </classes>
+    </test>
+
+    <!-- Screenshot Verification -->
+    <test name="Screenshot Verification Test" preserve-order="true">
+        <classes>
+            <class name="org.example.tests.FailureTest"/>
+        </classes>
+    </test>
+</suite>
